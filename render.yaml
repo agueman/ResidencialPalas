@@ -2,6 +2,7 @@ services:
   - type: web
     name: padelurban
     runtime: python
+    plan: free
     buildCommand: "./build.sh"
     startCommand: "gunicorn padelurban.wsgi:application"
     envVars:

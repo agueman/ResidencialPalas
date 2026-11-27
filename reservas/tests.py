@@ -301,3 +301,41 @@ class ReservaModelTests(TestCase):
     def test_duracion_minutos(self):
         reserva = Reserva(hora_inicio=time(9, 15), hora_fin=time(10, 45))
         self.assertEqual(reserva.duracion_minutos(), 90)
+
+    def test_rechaza_hora_inicio_igual_a_hora_fin_existente(self):
+        """No permite que una nueva reserva empiece en el mismo minuto exacto que termina la anterior."""
+        Reserva.objects.create(
+            pista=self.pista,
+            usuario=self.usuario,
+            fecha=date(2026, 12, 1),
+            hora_inicio=time(10, 0),
+            hora_fin=time(11, 0),
+        )
+        reserva_siguiente = Reserva(
+            pista=self.pista,
+            usuario=self.usuario,
+            fecha=date(2026, 12, 1),
+            hora_inicio=time(11, 0),
+            hora_fin=time(12, 0),
+        )
+        with self.assertRaises(ValidationError):
+            reserva_siguiente.full_clean()
+
+    def test_rechaza_hora_fin_igual_a_hora_inicio_existente(self):
+        """No permite que una nueva reserva termine en el mismo minuto exacto que empieza la siguiente."""
+        Reserva.objects.create(
+            pista=self.pista,
+            usuario=self.usuario,
+            fecha=date(2026, 12, 1),
+            hora_inicio=time(12, 0),
+            hora_fin=time(13, 0),
+        )
+        reserva_previa = Reserva(
+            pista=self.pista,
+            usuario=self.usuario,
+            fecha=date(2026, 12, 1),
+            hora_inicio=time(11, 0),
+            hora_fin=time(12, 0),
+        )
+        with self.assertRaises(ValidationError):
+            reserva_previa.full_clean()

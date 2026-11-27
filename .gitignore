@@ -5,3 +5,8 @@ db.sqlite3
 venv/
 .env
 *.log
+erd_diagram.html
+modelo_er_fotografia_real.jpg
+modelo_er_patas_gallo.jpg
+render.yaml
+

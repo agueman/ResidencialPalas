@@ -57,7 +57,7 @@ class Reserva(models.Model):
             pista=self.pista,
             fecha=self.fecha,
         ).filter(
-            Q(hora_inicio__lt=self.hora_fin, hora_fin__gt=self.hora_inicio)
+            Q(hora_inicio__lte=self.hora_fin, hora_fin__gte=self.hora_inicio)
         )
 
         if self.pk:
