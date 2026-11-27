@@ -1,0 +1,23 @@
+services:
+  - type: web
+    name: padelurban
+    runtime: python
+    buildCommand: "./build.sh"
+    startCommand: "gunicorn padelurban.wsgi:application"
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.11.9
+      - key: DJANGO_DEBUG
+        value: "False"
+      - key: SECRET_KEY
+        generateValue: true
+      - key: DATABASE_URL
+        fromDatabase:
+          name: padelurban-db
+          property: connectionString
+
+databases:
+  - name: padelurban-db
+    databaseName: padelurban
+    user: padelurban_user
+    plan: free

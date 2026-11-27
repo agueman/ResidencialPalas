@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h1>Cancelar reserva</h1>
+<p>¿Quieres cancelar la reserva de <strong>{{ reserva.pista.nombre }}</strong>
+   el {{ reserva.fecha }} de {{ reserva.hora_inicio }} a {{ reserva.hora_fin }}?</p>
+
+<form method="post">
+    {% csrf_token %}
+    <button class="btn btn-danger" type="submit">Sí, cancelar</button>
+    <a class="btn btn-secondary" href="{% url 'reservas:lista' %}">No, volver</a>
+</form>
+{% endblock %}
